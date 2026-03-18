@@ -1,16 +1,35 @@
-# React + Vite
+# HN Reader
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Hacker News client built with React. Features a magazine-style editorial layout with animated transitions, live search, and multiple view modes.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Magazine grid layout top story featured prominently, remaining stories in an editorial feed
+- Sort by time, score, or author
+- Live search to filter stories in real time
+- Toggle between magazine, list, and card views
+- Pagination across 50 fetched stories
+- Skeleton loading states while data fetches
+- Animated transitions using Framer Motion
+- Reading progress bar
+- Responsive layout for mobile
+- Jobs page sourced from the HN jobs feed
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- React Router v7
+- Framer Motion
+- Vite
+- Hacker News Firebase API
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+## API
+
+Data is sourced from the [Hacker News API](https://github.com/HackerNews/API). Story IDs are fetched first, then individual story details are fetched in parallel using `Promise.all`.
